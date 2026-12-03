@@ -21,7 +21,18 @@ def calculate_grade(average):
         return "F"
 
 name = input("student name: ")
-age = int(input("student age: "))
+name = name.strip()
+if name == "":
+    print("Student name cannot be empty")
+    raise SystemExit
+else:
+    print("valid name")
+
+try:
+    age = int(input("student age: "))
+except ValueError:
+    print("Please enter a number")
+    raise SystemExit
 
 if age <= 0:
     print("Invalid age")
@@ -29,11 +40,48 @@ if age <= 0:
 else:
     print("Valid age")
 course = input("student course: ")
+course = course.strip()
+if course =="":
+    print("Course cannot be empty")
+    raise SystemExit
+else:
+    print("valid course")
+
 state = input("student state: ")
-level = input("student level: ")
-python_scores = int(input("python scores: "))
-networking_scores =int(input("networking scores: "))
-math_scores = int(input("math scores: "))
+state = state.strip()
+if state == "":
+    print("State cannot be empty")
+    raise SystemExit
+else:
+    print("valid State")
+
+level = (input("student level: "))
+level =level.strip()
+
+if level =="":
+    print("Level cannot be empty")
+    raise SystemExit
+
+try:
+    level = int(level)
+ 
+except ValueError:
+    print("Please enter a number")
+    raise SystemExit
+if level <=0:
+    print("Invalid level")
+    raise SystemExit
+else: 
+    print("valid level")
+
+try:
+    python_scores = int(input("python scores: "))
+    networking_scores =int(input("networking scores: "))
+    math_scores = int(input("math scores: "))
+except ValueError:
+    print("Please enter whole-number scores")
+    raise SystemExit
+
 students = {
     "name":name,
     "age":age,
@@ -42,7 +90,7 @@ students = {
     "level":level
 
 } 
-scores ={
+scores ={ 
 "python": python_scores,
 "Networking":networking_scores,
 "Math":math_scores

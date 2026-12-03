@@ -1,0 +1,41 @@
+import enum 
+import enum
+
+class StudentLevel(enum.Enum):
+    LEVEL_100 = 100
+    LEVEL_200 = 200
+    LEVEL_300 = 300
+    LEVEL_400 = 400
+
+print(StudentLevel.LEVEL_100)
+
+
+
+
+import enum
+
+class AccountStatus(enum.Enum):
+    ACTIVE = "Active"
+    INACTIVE = "Inactive"
+    SUSPENDED = "Suspended"
+
+status = AccountStatus.ACTIVE
+
+print(status.value)
+
+
+
+
+import enum
+
+class TrafficLight(enum.Enum):
+    RED = 1
+    YELLOW = 2
+    GREEN = 3
+
+light = TrafficLight.RED
+
+if light == TrafficLight.RED:
+    print("Stop!")
+else:
+    print("Continue")
